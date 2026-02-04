@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cantata+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    :root{
+       --font:"Cantata One", serif;
+       --margin: 3rem 2rem; 
+    }
+    body{
+         font-family:var(--font) ;             
+        background-image:linear-gradient(to right,rgb(237 239 85 / 72%),rgb(252 255 62 / 92%));
+        color:#050505
+    }
+    header{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 2rem;
+		box-shadow:0px 1px 10px #000;
+    }
+    h1{
+        font-size: clamp(1rem,10vh,2rem);
+        letter-spacing: 1px;
+        text-shadow: 0px 2px 1px #000;
+        font-style: italic;
+        font-weight: bold;
+    }
+    .hamburger{
+        display: none;
+        cursor: pointer;
+        flex-direction: column;
+    }
+    .hamburger span{
+        width: 30px;
+        height: 6px;
+        background-color: #1a1a1a;
+        border-radius: 5px;
+        margin: 4px 0;
+    }
+    nav ul{
+        display: flex;
+        gap:20px;        
+    }
+    nav ul li{
+        list-style: none;
+    }
+    nav ul li a{
+        text-decoration: none;
+        color:#000;
+        font-size: clamp(1rem,2.5vh,2rem);
+        transition: color 0.3s ease-in-out;
+    }
+    nav ul li a:hover{
+        color: #b9ab4f;
+    }
+    #hero{
+        background: #b9ab4f url("images/pizza.jpg") center/cover no-repeat;
+        width:100%;
+        height: 100vh;    
+        display: flex;
+         flex-direction: column;
+        align-items: center;
+        justify-content: center;  
+			box-shadow:0px 1px 5px #000;
+    }
+    .hero-sec{
+        background-color: rgba(240, 248, 255, 0.6);
+        width: 50%;
+        padding:2rem 2rem ;
+        backdrop-filter: blur(2px) brightness(100%);
+        background-blend-mode: screen;
+        border-radius:5px;
+        box-shadow: 1px 1px 10px rgba(0,0,0,0.7);
+		 
+    }
+    .hero-sec h2{
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+      font-size: clamp(1rem,2vw,2rem);
+      text-transform: uppercase;
+    }
+    .hero-sec p{
+        font-size: clamp(0.8rem,1.5vw,2rem);
+        line-height: 1.5;
+        margin-bottom: 10px;
+    }
+    .hero-sec button{
+        background-color: rgba(255, 234, 0, 0.61);
+        border: none;
+        padding: 0.6rem;
+        box-shadow: 0px 1px 5px  #000;
+       font-size: clamp(0.8rem,1.5vw,2rem);
+       letter-spacing: 1px;
+	   transition:all 0.3s ease-in-out;
+    }
+	.hero-sec button:hover{
+	background-color:yellow;
+	cursor:pointer;
+	}
+  #menu{
+   /* background-color: #000; */
+   margin: var(--margin);
+  }
+  .card{
+    display: flex;
+    justify-content: space-around;
+    gap:30px;
+    
+    margin: 10px;
+  }
+  .card-img{
+    flex:1 1;
+  }
+ .card img{
+    width: 100%;
+    height: auto;
+    transition: all 0.3s ease-in-out;
+	border-radius:5px;
+	box-shadow:0 1px 5px #000; 
+  }
+  .card img:hover{
+    filter:sepia(100%);
+    mix-blend-mode: multiply;  
+    transform:scale(1.05);	
+  }
+  #about{
+    display:flex;
+    margin: var(--margin);
+    gap:30px;    
+  }
+ .about{
+    flex:1 1;
+ }
+  #about img{
+    width:100%;
+    height: auto;     
+    object-fit: cover;
+    flex:1;
+	clip-path:circle;
+	border-radius:50%;
+	box-shadow:0 1px 30px 10px rgba(0,0,0,0.3); 
+  }
+  #about p{
+    font-size:clamp(0.9rem,1vw,2rem);
+   line-height: 1.5;
+ 
+  }
+  #special-offer{
+    display:flex;
+    margin: var(--margin);
+    gap:30px;  
+    justify-content: center;
+    align-items: center;
+  }
+  .container{
+    animation-name: banner;
+    animation-duration: 20s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+	animation-direction:alternate;
+	transition:all 0.3s ease-in-out;
+	
+	
+  }
+ @keyframes banner {
+  0% {
+    opacity: 0;
+    color: red;
+    transform: translate(-300px);
+  }
+  25% {
+    opacity: 1;
+    color: orange;
+    transform: translate(-150px);
+  }
+  50% {
+    opacity: 1;
+    color: rgb(4, 156, 131);
+    transform: translate(0);
+  }
+  75% {
+    opacity: 1;
+    color: blue;
+    transform: translate(150px);
+  }
+  100% {
+    opacity: 1;
+    color: rgba(255, 132, 0, 0.762);
+    transform: translate(300px);
+  }
+}
+
+  .container h3{
+  font-size:clamp(2rem,6vw,3rem);
+   background-image:linear-gradient(to right,rgb(237 239 85 / 72%),rgb(252 255 62 / 92%));
+  padding:1rem;
+  border-radius:5px;
+  box-shadow:0px 1px 10px #000;
+  }
+  footer{
+ 
+  background:#000;
+  padding:1rem 2rem;
+  color:#fff; 
+  line-height:1.8;
+  font-size:clamp(0.7rem,0.8vw,1.2rem);    
+  }
+  footer h4{
+    letter-spacing:2px;
+	font-style:italic;
+	text-transform:uppercase;
+  }
+  footer a{
+  color:yellow;
+  text-decoration:none;
+ transition:all 0.3s ease-in-out;  
+  }
+  footer a:hover{
+  color:#e3cc35;
+  }
+  .fa{
+  transition:all 0.3s ease-in-out;
+  }
+  .fa-facebook:hover{
+  color:blue;
+  }
+  .fa-twitter:hover{
+  color:#6be6f3;
+  }
+   .fa-instagram:hover{
+  color:red;
+  }
+  
+    @media screen and (max-width:768px) {
+      
+        .navlink{
+            display: none;
+            flex-direction: column;
+            position: absolute;
+            top:130px;
+            left:0;
+            width:100%;
+            background-color: #fff;
+            padding: 1rem 2rem;
+			transition: all 0.3s ease-in-out;
+			opacity:0;
+			box-shadow:0 1px 5px #000; 
+        }
+       .navlink.active{
+        display: flex;
+		opacity:1;
+       }
+        .hamburger{
+            display: flex;
+        }
+		.hero-sec{
+           width: 90%;
+		}
+        .card{
+            flex-direction: column;
+        }
+        #about{
+            flex-direction: column;
+        }
+    }
+</style>
+<body>
+  <header>
+    <h1> Foodie’s Delight</h1>
+    <div class="hamburger" onclick="togglemenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+    <nav class="navlink" id="nav-link">
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Menu</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+  </header>
+  <section id="hero">
+   <div class="hero-sec">
+     <h2>Welcome</h2>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam. Lorem ipsum dolor sit amet consectetur adipisicing elit. Recusandae, cum!</p>
+    <button>Order Now</button>
+   </div>
+  </section>
+  <section id="menu">
+    <div class="card">
+        <div class="card-img">
+            <img src="images/card1.jpg" alt="card 1">
+        </div>
+       <div class="card-img">
+         <img src="images/card2.jpg" alt="card 2">
+       </div>
+        <div class="card-img"><img src="images/card3.jpg" alt="card 3"> </div>      
+    </div>
+  </section>
+  <section id="about">
+  <div class="about"><img src="images/paneer biryani.jpg" alt="paneer biryani"></div>
+  <div class="about">
+    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ullam iste dolorum exercitationem ipsam accusantium atque corrupti quidem magnam fugiat a.
+    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ullam iste dolorum exercitationem ipsam accusantium atque corrupti quidem magnam fugiat a.
+    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ullam iste dolorum exercitationem ipsam accusantium atque corrupti quidem magnam fugiat a.
+    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ullam iste dolorum exercitationem ipsam accusantium atque corrupti quidem magnam fugiat a.
+    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ullam iste dolorum exercitationem ipsam accusantium atque corrupti quidem magnam fugiat a.
+    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ullam iste dolorum exercitationem ipsam accusantium atque corrupti quidem magnam fugiat a.
+  </p>
+  </div>
+</section>
+<section id="special-offer">
+    <div class="container">
+     <h3>50% OFF</h3>
+    </div>
+</section>
+<footer>
+<h4>Contact Us</h4>
+<a href="#">abc@gmail.com</a>
+<p>293293992</p>
+<ul>
+<a href="#" class="fa fa-facebook"></a>
+<a href="#" class="fa fa-twitter"></a>
+<a href="#" class="fa fa-instagram"></a>
+</ul>
+<p class="copyright">&copy; 2025 All rights reserved.</p>
+</footer>
+<script>
+    function togglemenu(){
+        document.getElementById('nav-link').classList.toggle("active")
+    }
+</script>
+</body>
+</html>
